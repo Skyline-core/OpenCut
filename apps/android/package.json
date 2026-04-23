@@ -1,0 +1,21 @@
+{
+  "name": "@opencut/android",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "bun@1.2.18",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:sync": "mkdir -p android/app/src/main/assets && cap sync android",
+    "android:build:web": "bash script/build-web-for-apk.sh",
+    "android:sync:offline": "OPENCUT_ANDROID_OFFLINE=1 bun run android:sync",
+    "android:apk:debug": "cd android && ./gradlew assembleDebug",
+    "android:build:apk": "bun run android:build:web && bun run android:sync:offline && bun run android:apk:debug",
+    "android:open": "cap open android",
+    "android:run": "cap run android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  }
+}

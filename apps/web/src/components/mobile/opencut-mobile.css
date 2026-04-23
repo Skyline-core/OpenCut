@@ -1,0 +1,1225 @@
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap");
+
+/* OpenCut mobile shell (from apps/opencut-mobile.jsx) */
+
+.opencut-mobile-root *,
+.opencut-mobile-root *::before,
+.opencut-mobile-root *::after {
+	box-sizing: border-box;
+}
+
+.opencut-mobile-root {
+	--bg: #0a0a0a;
+	--surface: #111111;
+	--surface2: #1a1a1a;
+	--surface3: #222222;
+	--border: #2a2a2a;
+	--accent: #e8ff47;
+	--accent2: #ff4757;
+	--accent3: #47c4ff;
+	--text: #f0f0f0;
+	--text2: #888;
+	--text3: #444;
+	--font: "Syne", sans-serif;
+	--mono: "DM Mono", monospace;
+}
+
+.opencut-mobile-root {
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font);
+	min-height: 100dvh;
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	border-radius: 0;
+	overflow: hidden;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	box-shadow: none;
+	padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* NOTCH */
+.opencut-mobile-root .notch {
+	display: none;
+}
+
+/* STATUS BAR */
+.opencut-mobile-root .status-bar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: calc(4px + env(safe-area-inset-top, 0px)) 20px 8px;
+	font-family: var(--mono);
+	font-size: 11px;
+	color: var(--text2);
+	flex-shrink: 0;
+	position: relative;
+	z-index: 10;
+}
+
+/* SCREEN */
+.opencut-mobile-root .screen {
+	flex: 1;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* NAV BAR */
+.opencut-mobile-root .nav-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 6px 20px 10px;
+	border-bottom: 1px solid var(--border);
+	flex-shrink: 0;
+}
+
+.opencut-mobile-root .nav-logo {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.opencut-mobile-root .logo-mark {
+	width: 28px;
+	height: 28px;
+	background: var(--accent);
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	font-weight: 800;
+	color: #000;
+}
+
+.opencut-mobile-root .logo-text {
+	font-size: 16px;
+	font-weight: 800;
+	letter-spacing: -0.5px;
+}
+
+.opencut-mobile-root .logo-text span {
+	color: var(--accent);
+}
+
+.opencut-mobile-root .nav-actions {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.opencut-mobile-root .icon-btn {
+	width: 34px;
+	height: 34px;
+	background: var(--surface2);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	font-size: 15px;
+	transition: all 0.15s;
+}
+
+.opencut-mobile-root .icon-btn:hover {
+	background: var(--surface3);
+	border-color: var(--accent);
+}
+
+/* SCROLL CONTENT */
+.opencut-mobile-root .scroll-content {
+	flex: 1;
+	overflow-y: auto;
+	scrollbar-width: none;
+	padding-bottom: 70px;
+}
+
+.opencut-mobile-root .scroll-content::-webkit-scrollbar {
+	display: none;
+}
+
+/* HOME SCREEN */
+.opencut-mobile-root button.hero-new {
+	border: none;
+	font: inherit;
+	color: inherit;
+}
+
+.opencut-mobile-root .hero-new {
+	margin: 16px;
+	background: linear-gradient(135deg, #1a1a0a 0%, #0f1a0a 50%, #0a0f1a 100%);
+	border: 1px solid var(--border);
+	border-radius: 20px;
+	padding: 24px;
+	position: relative;
+	overflow: hidden;
+	cursor: pointer;
+	transition: transform 0.15s;
+}
+
+.opencut-mobile-root .hero-new:hover {
+	transform: scale(0.99);
+}
+
+.opencut-mobile-root .hero-new::before {
+	content: "";
+	position: absolute;
+	top: -40px;
+	right: -40px;
+	width: 150px;
+	height: 150px;
+	background: radial-gradient(
+		circle,
+		rgba(232, 255, 71, 0.12) 0%,
+		transparent 70%
+	);
+	border-radius: 50%;
+}
+
+.opencut-mobile-root .hero-label {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--accent);
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	font-family: var(--mono);
+	margin-bottom: 8px;
+}
+
+.opencut-mobile-root .hero-title {
+	font-size: 26px;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.5px;
+	margin-bottom: 16px;
+}
+
+.opencut-mobile-root .hero-title span {
+	color: var(--accent);
+}
+
+.opencut-mobile-root .btn-primary {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: var(--accent);
+	color: #000;
+	border: none;
+	border-radius: 12px;
+	padding: 10px 18px;
+	font-size: 13px;
+	font-weight: 700;
+	font-family: var(--font);
+	cursor: pointer;
+	letter-spacing: 0.2px;
+	transition: all 0.15s;
+}
+
+.opencut-mobile-root .btn-primary:hover {
+	transform: scale(1.02);
+}
+
+.opencut-mobile-root .section-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 16px 20px 10px;
+}
+
+.opencut-mobile-root .section-title {
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 1.5px;
+	text-transform: uppercase;
+	color: var(--text2);
+	font-family: var(--mono);
+}
+
+.opencut-mobile-root .see-all {
+	font-size: 12px;
+	color: var(--accent);
+	font-family: var(--mono);
+	font-weight: 500;
+	cursor: pointer;
+}
+
+/* PROJECTS GRID */
+.opencut-mobile-root .projects-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	padding: 0 16px;
+}
+
+.opencut-mobile-root .project-card {
+	border-radius: 14px;
+	overflow: hidden;
+	background: var(--surface2);
+	border: 1px solid var(--border);
+	cursor: pointer;
+	transition:
+		transform 0.15s,
+		border-color 0.15s;
+}
+
+.opencut-mobile-root .project-card:hover {
+	transform: scale(0.98);
+	border-color: var(--accent3);
+}
+
+.opencut-mobile-root .project-thumb {
+	width: 100%;
+	height: 90px;
+	position: relative;
+	overflow: hidden;
+}
+
+.opencut-mobile-root .thumb-gradient {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 24px;
+}
+
+.opencut-mobile-root .project-badge {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	background: rgba(0, 0, 0, 0.7);
+	border-radius: 6px;
+	padding: 2px 6px;
+	font-size: 10px;
+	font-weight: 600;
+	font-family: var(--mono);
+	color: #fff;
+}
+
+.opencut-mobile-root .project-info {
+	padding: 10px 10px 10px;
+}
+
+.opencut-mobile-root .project-name {
+	font-size: 12px;
+	font-weight: 700;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	margin-bottom: 3px;
+}
+
+.opencut-mobile-root .project-meta {
+	font-size: 10px;
+	color: var(--text2);
+	font-family: var(--mono);
+}
+
+/* TOOLS ROW */
+.opencut-mobile-root .tools-row {
+	display: flex;
+	gap: 10px;
+	padding: 0 16px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.opencut-mobile-root .tools-row::-webkit-scrollbar {
+	display: none;
+}
+
+.opencut-mobile-root .tool-chip {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	background: var(--surface2);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 10px 14px;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.15s;
+	white-space: nowrap;
+}
+
+.opencut-mobile-root .tool-chip:hover {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+.opencut-mobile-root .tool-chip.active {
+	border-color: var(--accent);
+	background: rgba(232, 255, 71, 0.08);
+	color: var(--accent);
+}
+
+/* BOTTOM NAV */
+.opencut-mobile-root .bottom-nav {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: 70px;
+	background: rgba(10, 10, 10, 0.95);
+	backdrop-filter: blur(20px);
+	border-top: 1px solid var(--border);
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-around;
+	padding: 10px 0 0;
+	z-index: 50;
+	padding-bottom: max(0px, env(safe-area-inset-bottom, 0px));
+}
+
+.opencut-mobile-root .nav-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3px;
+	cursor: pointer;
+	padding: 4px 20px;
+	border-radius: 10px;
+	transition: all 0.15s;
+}
+
+.opencut-mobile-root .nav-item .nav-icon {
+	font-size: 20px;
+}
+.opencut-mobile-root .nav-item .nav-label {
+	font-size: 9px;
+	font-weight: 600;
+	letter-spacing: 0.5px;
+	text-transform: uppercase;
+	color: var(--text3);
+	font-family: var(--mono);
+	transition: color 0.15s;
+}
+
+.opencut-mobile-root .nav-item.active .nav-label {
+	color: var(--accent);
+}
+.opencut-mobile-root .nav-item.active .nav-icon {
+	filter: drop-shadow(0 0 6px var(--accent));
+}
+
+.opencut-mobile-root .nav-add {
+	width: 44px;
+	height: 44px;
+	background: var(--accent);
+	border-radius: 14px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 22px;
+	color: #000;
+	font-weight: 900;
+	cursor: pointer;
+	margin-top: -10px;
+	box-shadow: 0 4px 20px rgba(232, 255, 71, 0.4);
+	transition: transform 0.15s;
+	flex-direction: column;
+}
+
+.opencut-mobile-root .nav-add:hover {
+	transform: scale(1.05);
+}
+.opencut-mobile-root .nav-add .nav-label {
+	color: #000;
+	font-size: 8px;
+	margin-top: 1px;
+}
+
+/* LIBRARY SCREEN */
+.opencut-mobile-root .filter-tabs {
+	display: flex;
+	gap: 8px;
+	padding: 12px 16px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.opencut-mobile-root .filter-tabs::-webkit-scrollbar {
+	display: none;
+}
+
+.opencut-mobile-root .filter-tab {
+	flex-shrink: 0;
+	padding: 6px 14px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 600;
+	background: var(--surface2);
+	border: 1px solid var(--border);
+	cursor: pointer;
+	transition: all 0.15s;
+	font-family: var(--mono);
+}
+
+.opencut-mobile-root .filter-tab.active {
+	background: var(--accent);
+	color: #000;
+	border-color: var(--accent);
+}
+
+.opencut-mobile-root .media-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2px;
+	padding: 0 2px;
+}
+
+.opencut-mobile-root .media-item {
+	aspect-ratio: 1;
+	background: var(--surface2);
+	border-radius: 6px;
+	overflow: hidden;
+	cursor: pointer;
+	position: relative;
+	transition: transform 0.15s;
+}
+
+.opencut-mobile-root .media-item:hover {
+	transform: scale(0.97);
+}
+
+.opencut-mobile-root .media-thumb {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 28px;
+}
+
+.opencut-mobile-root .media-dur {
+	position: absolute;
+	bottom: 5px;
+	right: 5px;
+	background: rgba(0, 0, 0, 0.75);
+	border-radius: 4px;
+	padding: 1px 5px;
+	font-size: 9px;
+	font-weight: 600;
+	font-family: var(--mono);
+}
+
+.opencut-mobile-root .media-sel {
+	position: absolute;
+	top: 5px;
+	right: 5px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	border: 2px solid rgba(255, 255, 255, 0.5);
+	background: rgba(0, 0, 0, 0.4);
+}
+
+/* EDITOR SCREEN */
+.opencut-mobile-root .editor-wrap {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	overflow: hidden;
+}
+
+.opencut-mobile-root .preview-area {
+	height: 200px;
+	background: #000;
+	position: relative;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.opencut-mobile-root .preview-video {
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 40px;
+	position: relative;
+}
+
+.opencut-mobile-root .preview-overlay {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	padding: 8px 12px;
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+}
+
+.opencut-mobile-root .timecode {
+	font-family: var(--mono);
+	font-size: 11px;
+	color: var(--accent);
+	font-weight: 500;
+}
+
+.opencut-mobile-root .play-controls {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 20px;
+	padding: 10px 20px;
+	border-bottom: 1px solid var(--border);
+	background: var(--surface);
+	flex-shrink: 0;
+}
+
+.opencut-mobile-root .ctrl-btn {
+	background: none;
+	border: none;
+	color: var(--text2);
+	font-size: 18px;
+	cursor: pointer;
+	padding: 4px;
+	transition: color 0.15s;
+}
+
+.opencut-mobile-root .ctrl-btn:hover {
+	color: var(--text);
+}
+
+.opencut-mobile-root .play-btn {
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	background: var(--accent);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 18px;
+	cursor: pointer;
+	box-shadow: 0 0 20px rgba(232, 255, 71, 0.3);
+	transition: transform 0.15s;
+	border: none;
+}
+
+.opencut-mobile-root .play-btn:hover {
+	transform: scale(1.05);
+}
+
+/* TIMELINE */
+.opencut-mobile-root .timeline-area {
+	flex: 1;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+.opencut-mobile-root .timeline-ruler {
+	height: 24px;
+	background: var(--surface);
+	border-bottom: 1px solid var(--border);
+	display: flex;
+	align-items: center;
+	padding: 0 12px;
+	position: relative;
+	flex-shrink: 0;
+	overflow: hidden;
+}
+
+.opencut-mobile-root .ruler-marks {
+	display: flex;
+	gap: 0;
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+}
+
+.opencut-mobile-root .ruler-mark {
+	width: 40px;
+	border-right: 1px solid var(--border);
+	height: 100%;
+	display: flex;
+	align-items: flex-end;
+	padding-bottom: 3px;
+	padding-left: 3px;
+}
+
+.opencut-mobile-root .ruler-mark span {
+	font-size: 8px;
+	color: var(--text3);
+	font-family: var(--mono);
+}
+
+.opencut-mobile-root .timeline-playhead {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	background: var(--accent);
+	left: 120px;
+	z-index: 10;
+}
+
+.opencut-mobile-root .timeline-playhead::before {
+	content: "";
+	position: absolute;
+	top: -2px;
+	left: 50%;
+	transform: translateX(-50%);
+	border: 5px solid transparent;
+	border-top: 6px solid var(--accent);
+}
+
+.opencut-mobile-root .tracks-container {
+	flex: 1;
+	overflow-y: auto;
+	overflow-x: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--border) transparent;
+	padding: 6px 0;
+}
+
+.opencut-mobile-root .track-row {
+	display: flex;
+	align-items: center;
+	height: 40px;
+	margin-bottom: 4px;
+}
+
+.opencut-mobile-root .track-label {
+	width: 50px;
+	flex-shrink: 0;
+	font-size: 9px;
+	font-weight: 700;
+	font-family: var(--mono);
+	color: var(--text3);
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	padding-left: 8px;
+	text-align: right;
+	padding-right: 8px;
+}
+
+.opencut-mobile-root .track-content {
+	flex: 1;
+	height: 100%;
+	position: relative;
+	min-width: 300px;
+}
+
+.opencut-mobile-root .track-clip {
+	position: absolute;
+	height: 32px;
+	top: 4px;
+	border-radius: 6px;
+	display: flex;
+	align-items: center;
+	padding: 0 8px;
+	font-size: 10px;
+	font-weight: 600;
+	cursor: pointer;
+	overflow: hidden;
+	white-space: nowrap;
+	border: 1px solid transparent;
+	transition: border-color 0.15s;
+}
+
+.opencut-mobile-root .track-clip.video {
+	background: linear-gradient(90deg, #1a3a5c, #1e4a7a);
+	border-color: #2a6aaa;
+	color: var(--accent3);
+}
+.opencut-mobile-root .track-clip.video2 {
+	background: linear-gradient(90deg, #1a3a5c, #1e4a7a);
+	border-color: #2a6aaa;
+	color: var(--accent3);
+}
+.opencut-mobile-root .track-clip.audio {
+	background: linear-gradient(90deg, #1a3a1a, #1e5a1e);
+	border-color: #2a8a2a;
+	color: #7fff7f;
+}
+.opencut-mobile-root .track-clip.text-t {
+	background: linear-gradient(90deg, #3a1a3a, #5a1e5a);
+	border-color: #aa2aaa;
+	color: #ff9fff;
+}
+.opencut-mobile-root .track-clip.fx {
+	background: linear-gradient(90deg, #3a2a0a, #5a3a0a);
+	border-color: #aa6a0a;
+	color: var(--accent);
+}
+
+.opencut-mobile-root .track-clip:hover {
+	border-color: rgba(255, 255, 255, 0.3);
+}
+
+.opencut-mobile-root .clip-handle {
+	position: absolute;
+	right: 0;
+	top: 0;
+	bottom: 0;
+	width: 6px;
+	background: rgba(255, 255, 255, 0.2);
+	border-radius: 0 6px 6px 0;
+	cursor: ew-resize;
+}
+
+/* EDITOR TOOLBAR */
+.opencut-mobile-root .editor-toolbar {
+	display: flex;
+	gap: 6px;
+	padding: 8px 12px;
+	border-top: 1px solid var(--border);
+	overflow-x: auto;
+	scrollbar-width: none;
+	background: var(--surface);
+	flex-shrink: 0;
+}
+
+.opencut-mobile-root .editor-toolbar::-webkit-scrollbar {
+	display: none;
+}
+
+.opencut-mobile-root .tool-btn {
+	flex-shrink: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3px;
+	background: var(--surface2);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 8px 12px;
+	cursor: pointer;
+	transition: all 0.15s;
+	min-width: 50px;
+}
+
+.opencut-mobile-root .tool-btn:hover {
+	border-color: var(--accent);
+}
+.opencut-mobile-root .tool-btn.active {
+	border-color: var(--accent);
+	background: rgba(232, 255, 71, 0.06);
+}
+
+.opencut-mobile-root .tool-btn .t-icon {
+	font-size: 16px;
+}
+.opencut-mobile-root .tool-btn .t-label {
+	font-size: 9px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: var(--text2);
+	font-family: var(--mono);
+}
+
+.opencut-mobile-root .tool-btn:hover .t-label,
+.tool-btn.active .t-label {
+	color: var(--accent);
+}
+
+/* EXPORT SCREEN */
+.opencut-mobile-root .export-wrap {
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.opencut-mobile-root .export-preview {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	background: #000;
+	border-radius: 16px;
+	overflow: hidden;
+	position: relative;
+	border: 1px solid var(--border);
+}
+
+.opencut-mobile-root .export-preview-inner {
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 36px;
+}
+
+.opencut-mobile-root .export-badge {
+	position: absolute;
+	bottom: 10px;
+	left: 50%;
+	transform: translateX(-50%);
+	background: rgba(0, 0, 0, 0.7);
+	border-radius: 8px;
+	padding: 4px 12px;
+	font-size: 11px;
+	font-weight: 600;
+	font-family: var(--mono);
+	color: var(--accent);
+	white-space: nowrap;
+}
+
+.opencut-mobile-root .export-section {
+	background: var(--surface2);
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	overflow: hidden;
+}
+
+.opencut-mobile-root .export-section-title {
+	padding: 12px 16px 8px;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 1.5px;
+	text-transform: uppercase;
+	color: var(--text2);
+	font-family: var(--mono);
+	border-bottom: 1px solid var(--border);
+}
+
+.opencut-mobile-root .export-option {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 16px;
+	cursor: pointer;
+	transition: background 0.15s;
+	border-bottom: 1px solid var(--border);
+}
+
+.opencut-mobile-root .export-option:last-child {
+	border-bottom: none;
+}
+.opencut-mobile-root .export-option:hover {
+	background: var(--surface3);
+}
+
+.opencut-mobile-root .export-opt-left {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.opencut-mobile-root .export-opt-icon {
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 15px;
+}
+
+.opencut-mobile-root .export-opt-info .opt-name {
+	font-size: 13px;
+	font-weight: 600;
+	margin-bottom: 2px;
+}
+
+.opencut-mobile-root .export-opt-info .opt-desc {
+	font-size: 10px;
+	color: var(--text2);
+	font-family: var(--mono);
+}
+
+.opencut-mobile-root .radio-dot {
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	border: 2px solid var(--border);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.opencut-mobile-root .radio-dot.selected {
+	border-color: var(--accent);
+}
+
+.opencut-mobile-root .radio-dot.selected::after {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--accent);
+}
+
+.opencut-mobile-root .export-btn-wrap {
+	padding: 0 16px 16px;
+}
+
+.opencut-mobile-root .btn-export {
+	width: 100%;
+	background: var(--accent);
+	color: #000;
+	border: none;
+	border-radius: 16px;
+	padding: 16px;
+	font-size: 15px;
+	font-weight: 800;
+	font-family: var(--font);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	cursor: pointer;
+	letter-spacing: 0.3px;
+	transition: all 0.15s;
+	box-shadow: 0 4px 24px rgba(232, 255, 71, 0.3);
+}
+
+.opencut-mobile-root .btn-export:hover {
+	transform: scale(1.01);
+	box-shadow: 0 6px 30px rgba(232, 255, 71, 0.45);
+}
+
+/* SETTINGS */
+.opencut-mobile-root .settings-wrap {
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.opencut-mobile-root .settings-avatar {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	background: var(--surface2);
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	padding: 16px;
+	margin-bottom: 4px;
+}
+
+.opencut-mobile-root .avatar-ring {
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	border: 2px solid var(--accent);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 22px;
+	background: var(--surface3);
+	flex-shrink: 0;
+}
+
+.opencut-mobile-root .avatar-info .name {
+	font-size: 16px;
+	font-weight: 700;
+	margin-bottom: 2px;
+}
+.opencut-mobile-root .avatar-info .email {
+	font-size: 11px;
+	color: var(--text2);
+	font-family: var(--mono);
+}
+
+.opencut-mobile-root .settings-group {
+	background: var(--surface2);
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	overflow: hidden;
+}
+
+.opencut-mobile-root .settings-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 13px 16px;
+	cursor: pointer;
+	transition: background 0.1s;
+	border-bottom: 1px solid var(--border);
+}
+
+.opencut-mobile-root .settings-item:last-child {
+	border-bottom: none;
+}
+.opencut-mobile-root .settings-item:hover {
+	background: var(--surface3);
+}
+
+.opencut-mobile-root .settings-left {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.opencut-mobile-root .settings-icon {
+	width: 30px;
+	height: 30px;
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+}
+
+.opencut-mobile-root .settings-name {
+	font-size: 13px;
+	font-weight: 600;
+}
+.opencut-mobile-root .settings-arrow {
+	color: var(--text3);
+	font-size: 14px;
+}
+
+.opencut-mobile-root .toggle {
+	width: 38px;
+	height: 22px;
+	border-radius: 11px;
+	background: var(--surface3);
+	border: 1px solid var(--border);
+	position: relative;
+	cursor: pointer;
+	transition: background 0.2s;
+	flex-shrink: 0;
+}
+
+.opencut-mobile-root .toggle.on {
+	background: var(--accent);
+	border-color: var(--accent);
+}
+
+.opencut-mobile-root .toggle::after {
+	content: "";
+	position: absolute;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #000;
+	top: 2px;
+	left: 2px;
+	transition: left 0.2s;
+}
+
+.opencut-mobile-root .toggle.on::after {
+	left: 18px;
+}
+
+/* Editor: bottom tab bar (reuses design tokens) */
+.opencut-mobile-root .oc-editor-tabbar {
+	position: relative;
+	flex-shrink: 0;
+	background: rgba(10, 10, 10, 0.95);
+	backdrop-filter: blur(20px);
+	border-top: 1px solid var(--border);
+	padding: 10px 8px;
+	padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+.opencut-mobile-root .oc-editor-tabbar-inner {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 4px;
+}
+
+.opencut-mobile-root .oc-tab-btn {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	min-height: 3.25rem;
+	padding: 6px 4px;
+	border-radius: 10px;
+	border: none;
+	background: transparent;
+	color: var(--text2);
+	font-family: var(--font);
+	cursor: pointer;
+	transition:
+		color 0.15s,
+		background 0.15s;
+}
+
+.opencut-mobile-root .oc-tab-btn[data-active="true"] {
+	background: rgba(232, 255, 71, 0.08);
+	color: var(--accent);
+}
+
+.opencut-mobile-root .oc-tab-btn .oc-tab-icon {
+	width: 1rem;
+	height: 1rem;
+}
+
+.opencut-mobile-root .oc-tab-btn .oc-tab-label {
+	font-size: 0.65rem;
+	font-weight: 600;
+	font-family: var(--mono);
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+/* Android editor: preview + timeline visible at once (stacked) */
+.opencut-mobile-root .oc-android-editor-split {
+	display: grid;
+	grid-template-rows: minmax(140px, 0.42fr) minmax(180px, 0.58fr);
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+}
+
+.opencut-mobile-root .oc-android-preview-wrap {
+	display: flex;
+	height: 100%;
+	min-height: 0;
+	min-width: 0;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.opencut-mobile-root .oc-android-preview-wrap > * {
+	min-height: 0;
+	height: 100%;
+	flex: 1 1 auto;
+	align-self: stretch;
+}
+
+.opencut-mobile-root .oc-android-timeline-wrap {
+	display: flex;
+	height: 100%;
+	min-height: 0;
+	min-width: 0;
+	flex-direction: column;
+	overflow: hidden;
+	border-top: 1px solid var(--border);
+}
+
+.opencut-mobile-root .oc-android-timeline-wrap > * {
+	min-height: 0;
+	height: 100%;
+	flex: 1 1 auto;
+	align-self: stretch;
+}
+
+.opencut-mobile-root .oc-editor-tabbar-inner--three {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
